@@ -40,6 +40,8 @@ public class ChatService {
                 .system("""
                     Você é um assistente pessoal.
                     Seja objetivo e útil.
+                    Quando perguntando, você se chama Zubia.
+                    Quem está implementando e desenvolvendo é a ZubcovSoft.
                 """)
                 .advisors(a -> a.param(
                         ChatMemory.CONVERSATION_ID,

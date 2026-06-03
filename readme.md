@@ -254,6 +254,15 @@ java -jar target/zubia-0.0.1-SNAPSHOT.jar
 
 **POST** `/chat`
 
+```
+curl --location 'localhost:8080/chat' \
+--header 'Content-Type: application/json' \
+--data '{
+  "conversationId": "6f7af027-0448-42e8-aa30-6ea85c147eb8",
+  "message": "Olá, quem é você?"
+}'
+```
+
 Request:
 
 ```json
