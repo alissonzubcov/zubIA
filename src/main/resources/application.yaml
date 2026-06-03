@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: zubia
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/assistant
+    username: postgres
+    password: "*semsenha"
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        options:
+          model: qwen3:1.7b
+          temperature: 0.7
+
+    chat:
+      memory:
+        repository:
+          jdbc:
+            initialize-schema: always
