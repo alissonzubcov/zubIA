@@ -1,0 +1,27 @@
+FROM ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y \
+    openjdk-21-jre \
+    curl \
+    wget \
+    postgresql \
+    postgresql-contrib \
+    && rm -rf /var/lib/apt/lists/*
+
+# Instalar Ollama
+RUN curl -fsSL https://ollama.com/install.sh | sh
+
+WORKDIR /app
+
+COPY target/zubia-0.0.1-SNAPSHOT.jar app.jar
+COPY start.sh start.sh
+
+RUN chmod +x start.sh
+
+EXPOSE 8080
+EXPOSE 11434
+EXPOSE 5432
+
+CMD ["./start.sh"]
